@@ -57,6 +57,15 @@ from api.trends import (
     compare_keyword_trends,
     get_trending_now
 )
+from api.ai_optimization import (
+    get_ai_search_volume,
+    get_llm_mentions,
+    get_llm_target_metrics,
+    get_llm_top_domains,
+    get_llm_top_pages,
+    get_llm_top_brands,
+    get_llm_mentions_history
+)
 from core.storage import list_results, load_result, get_latest_result
 
 
@@ -391,6 +400,70 @@ def competitor_analysis(
     return results
 
 
+def ai_visibility_research(
+    keyword: str,
+    domain: str = None,
+    location_name: str = None,
+    include_brands: bool = True
+) -> Dict[str, Any]:
+    """
+    AI search visibility research (ChatGPT and Google AI Overview).
+
+    Gathers:
+    - AI search volume for the keyword
+    - Domains most cited by LLMs for the keyword
+    - Brands most mentioned by ChatGPT (optional)
+    - Aggregated LLM mention metrics for your domain (if provided)
+
+    Note: LLM Mentions calls cost ~$0.10 each (about 10x a Labs call).
+
+    Args:
+        keyword: Keyword to analyze
+        domain: Optional domain to measure LLM visibility for
+        location_name: Target location
+        include_brands: Include top mentioned brands (ChatGPT only)
+
+    Returns:
+        Dict with keys: ai_search_volume, top_domains, top_brands, domain_metrics
+
+    Example:
+        >>> result = ai_visibility_research("fasträntekonto", domain="sbab.se")
+    """
+    print(f"\n🤖 AI visibility research: {keyword}")
+    results = {}
+
+    print("  → Getting AI search volume...")
+    results["ai_search_volume"] = get_ai_search_volume(
+        keywords=[keyword],
+        location_name=location_name
+    )
+
+    print("  → Getting top domains cited by LLMs...")
+    results["top_domains"] = get_llm_top_domains(
+        keywords=[keyword],
+        location_name=location_name,
+        limit=20
+    )
+
+    if include_brands:
+        print("  → Getting top brands mentioned by ChatGPT...")
+        results["top_brands"] = get_llm_top_brands(
+            keywords=[keyword],
+            location_name=location_name,
+            limit=20
+        )
+
+    if domain:
+        print(f"  → Getting LLM mention metrics for {domain}...")
+        results["domain_metrics"] = get_llm_target_metrics(
+            domains=[domain],
+            location_name=location_name
+        )
+
+    print(f"✅ AI visibility research complete for: {keyword}\n")
+    return results
+
+
 def trending_topics(
     location_name: str = None
 ) -> Dict[str, Any]:
@@ -453,6 +526,7 @@ def load_latest(category: str, operation: str = None) -> Optional[Dict]:
 # from api.labs import get_keyword_suggestions, get_bulk_keyword_difficulty
 # from api.serp import get_google_serp, get_youtube_serp
 # from api.trends import get_trends_explore, get_youtube_trends
+# from api.ai_optimization import get_ai_search_volume, get_llm_top_domains
 
 
 if __name__ == "__main__":
@@ -466,6 +540,7 @@ High-level functions:
   - landing_page_keyword_research(keywords, competitor_domain)
   - full_keyword_analysis(keywords)
   - competitor_analysis(domain)
+  - ai_visibility_research(keyword, domain)
   - trending_topics()
 
 Usage:

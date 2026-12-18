@@ -10,6 +10,7 @@ from dataforseo_client import api_client as dfs_api_provider
 from dataforseo_client.api.serp_api import SerpApi
 from dataforseo_client.api.keywords_data_api import KeywordsDataApi
 from dataforseo_client.api.dataforseo_labs_api import DataforseoLabsApi
+from dataforseo_client.api.ai_optimization_api import AiOptimizationApi
 
 from config.settings import settings
 
@@ -50,6 +51,11 @@ class DataForSEOClient:
     def labs(self) -> DataforseoLabsApi:
         """Get DataForSEO Labs API instance."""
         return DataforseoLabsApi(self._api_client)
+
+    @property
+    def ai_optimization(self) -> AiOptimizationApi:
+        """Get AI Optimization API instance (AI Keyword Data, LLM Mentions)."""
+        return AiOptimizationApi(self._api_client)
 
     @property
     def api_client(self):

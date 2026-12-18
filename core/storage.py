@@ -35,7 +35,7 @@ def save_result(
 
     Args:
         data: The API response data to save
-        category: Result category (keywords_data, labs, serp, trends)
+        category: Result category (keywords_data, labs, serp, trends, ai_optimization)
         operation: Specific operation name (e.g., search_volume, keyword_suggestions)
         keyword: Primary keyword(s) used in the request
         extra_info: Additional info for filename
@@ -97,7 +97,7 @@ def list_results(
     List saved result files, optionally filtered by category/operation.
 
     Args:
-        category: Filter by category (keywords_data, labs, serp, trends)
+        category: Filter by category (keywords_data, labs, serp, trends, ai_optimization)
         operation: Filter by operation name
         limit: Maximum files to return
 

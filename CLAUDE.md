@@ -21,12 +21,14 @@ dataforseo-keyword-toolkit-p/
 │   ├── keywords_data.py      # Search volume, CPC, competition
 │   ├── labs.py               # Suggestions, difficulty, intent
 │   ├── serp.py               # Google/YouTube rankings
-│   └── trends.py             # Google Trends data
+│   ├── trends.py             # Google Trends data
+│   └── ai_optimization.py    # AI search volume, LLM mentions (ChatGPT, AI Overview)
 └── results/
     ├── keywords_data/        # Raw JSON from Keywords Data API
     ├── labs/                 # Raw JSON from Labs API
     ├── serp/                 # Raw JSON from SERP API
     ├── trends/               # Raw JSON from Trends API
+    ├── ai_optimization/      # Raw JSON from AI Optimization API
     └── summary/              # Human-readable markdown summaries
 ```
 
@@ -41,6 +43,7 @@ Just tell Claude what you want to research:
 - "Find keyword suggestions for [seed keyword]"
 - "Analyze competitor [domain.com]"
 - "What's trending in [category]"
+- "How visible is [domain.se] in ChatGPT / AI Overviews for [keyword]"
 
 ### Specific Function Requests
 
@@ -102,6 +105,7 @@ You review the summaries which contain:
 | `landing_page_keyword_research(keywords, competitor)` | SEO optimization         |
 | `full_keyword_analysis(keywords)`                     | Comprehensive analysis   |
 | `competitor_analysis(domain)`                         | Competitor keyword intel |
+| `ai_visibility_research(keyword, domain)`             | AI search visibility     |
 
 ### Keywords Data API
 
@@ -142,6 +146,22 @@ You review the summaries which contain:
 | `get_youtube_trends(keywords)` | YouTube trends     |
 | `get_news_trends(keywords)`    | News trends        |
 | `get_trending_now()`           | Currently trending |
+
+### AI Optimization API
+
+Covers ChatGPT and Google AI Overview. Each LLM Mentions function takes `keywords=[...]` and/or `domains=[...]` as targets, with at most 10 in total. `platform` is `"chat_gpt"`, `"google"` or `None` for both.
+
+| Function                                  | Purpose                                     | Limit       |
+| ----------------------------------------- | ------------------------------------------- | ----------- |
+| `get_ai_search_volume(keywords)`          | AI search volume + monthly history          | 1000        |
+| `get_llm_mentions(keywords, domains)`     | Individual LLM answers mentioning target    | 1000 results|
+| `get_llm_target_metrics(keywords, domains)` | Aggregated mentions, cited source domains | 10 targets  |
+| `get_llm_top_domains(keywords)`           | Domains most cited by LLMs                  | 1000 results|
+| `get_llm_top_pages(keywords)`             | URLs most cited by LLMs                     | 1000 results|
+| `get_llm_top_brands(keywords)`            | Brands most mentioned (ChatGPT only)        | 1000 results|
+| `get_llm_mentions_history(keywords, domains)` | Mention metrics over time (from 2025-08-01) | 10 targets |
+
+**Cost:** `get_ai_search_volume` costs about $0.01 per call. Each LLM Mentions call costs about $0.10, roughly 10× a Labs call, so `ai_visibility_research` with a domain costs about $0.32.
 
 ## Session History
 
