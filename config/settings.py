@@ -15,10 +15,10 @@ class Settings:
     DATAFORSEO_PASSWORD: str = os.getenv("DATAFORSEO_PASSWORD", "")
 
     # Default location/language settings
-    DEFAULT_LOCATION_NAME: str = "United States"
-    DEFAULT_LOCATION_CODE: int = 2840
-    DEFAULT_LANGUAGE_NAME: str = "English"
-    DEFAULT_LANGUAGE_CODE: str = "en"
+    DEFAULT_LOCATION_NAME: str = "Sweden"
+    DEFAULT_LOCATION_CODE: int = 2752
+    DEFAULT_LANGUAGE_NAME: str = "Swedish"
+    DEFAULT_LANGUAGE_CODE: str = "sv"
 
     # Results storage
     RESULTS_DIR: Path = Path(__file__).parent.parent / "results"
